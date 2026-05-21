@@ -93,7 +93,50 @@ void ParticlesFalling()
 	gl_Position = newPos;
 }
 
+// 중간시험
+void VS_Q1()
+{
+	vec4 newPos = vec4(0,0,0,1);
+	newPos.x = a_Pos.x + (a_RV * 2 - 1)
+	newPos.y = a_Pos.y + 0.5 * sin(2 * a_RV * 2*C_PI)
+	gl_Position = newPos;
+}
+// => 위에서 보는 사인함수문제, 모기장패턴
+
+// Q2 파티클
+void VS_Q2()
+{
+	vec4 newPos = vec4(0,0,0,1);
+	newPos.x = a_Position.x + (a_RV * 2 - 1);
+	newPos.y = a_Position.y + ((1 - a_RV))
+	gl_Position = newPos;
+}
+
+void VS_Q3()
+{
+	vec4 newPos = vec4(0,0,0,1);
+	newPos.x = a_Position.x + (a_RV * 2 - 1);
+	newPos.y = a_Position.y + ((1 - a_RV) * 2 - 1);
+	gl_Position = newPos;
+}
+
+void VS_Q4()
+{
+	vec4 newPos = vec4(0,0,0,1);
+	newPos.x = a_Position.x + 0.5 * sin(a_RV * 2 * C_PI);
+	newPos.y = a_Position.y + cos(a_RV * 2 * C_PI);
+	gl_Position = newPos;
+}
+
+void VS_Q5()
+{
+	vec4 newPos = vec4(0,0,0,1);
+	newPos.x = a_Position.x + (a_RV * 2 - 1);
+	newPos.y = a_Position.y + (fract(a_RV * 2) * 2 - 1);
+	gl_Position = newPos;
+}
+
 void main()
 {
-	Sin();
+	VS_Q4();
 }

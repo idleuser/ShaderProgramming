@@ -22,8 +22,8 @@ void Renderer::Initialize(int windowSizeX, int windowSizeY)
 	m_WindowSizeY = windowSizeY;
 
 	//Load shaders
-	//m_SolidRectShader = CompileShaders("./Shaders/SolidRect.vs", "./Shaders/SolidRect.fs");
-	//m_TriangleShader = CompileShaders("./Shaders/SolidTriangle.vs", "./Shaders/SolidTriangle.fs");
+	m_SolidRectShader = CompileShaders("./Shaders/SolidRect.vs", "./Shaders/SolidRect.fs");
+	m_TriangleShader = CompileShaders("./Shaders/SolidTriangle.vs", "./Shaders/SolidTriangle.fs");
 	m_FSShader = CompileShaders("./Shaders/RectFS.vs", "./Shaders/RectFS.fs");
 
 	// Load Textures
@@ -44,8 +44,8 @@ void Renderer::Initialize(int windowSizeX, int windowSizeY)
 		float startTime = 3 * (float)rand() / (float)RAND_MAX;
 		float lifeTime = (float)rand() / (float)RAND_MAX;
 
-		m_DropPoints[index] = x;	index++;
-		m_DropPoints[index] = y;	index++;
+		m_DropPoints[index] = x;			index++;
+		m_DropPoints[index] = y;			index++;
 		m_DropPoints[index] = startTime;	index++;
 		m_DropPoints[index] = lifeTime;		index++;
 	}

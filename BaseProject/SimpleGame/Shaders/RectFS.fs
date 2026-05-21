@@ -15,7 +15,6 @@ const float C_PI = 3.141592;
 
 void LinePattern()
 {
-	//FragColor = vec4(v_Tex, 0, 1);
 	float lineCount = 10;
 	float lineWidth = 1;
 	float per = 0.5 * C_PI;
@@ -25,7 +24,7 @@ void LinePattern()
 
 	float gray1 = pow(abs(sin((v_Tex.x * 2 * C_PI - per) * lineCount)), lineWidth);
 	float gray2 = pow(abs(sin((v_Tex.y * 2 * C_PI - per) * lineCount)), lineWidth);
-	FragColor = vec4(gray1+ gray2);
+	FragColor = vec4(gray1 + gray2);
 }
 
 void CirclePattern()
@@ -33,10 +32,10 @@ void CirclePattern()
 	float radius = 0.5;
 	vec2 center = vec2(0.5, 0.5);
 	vec2 curPos = v_Tex.xy;
-	float lineWidth = 0.005;
+	float lineWidth = 0.01;
 	float dist = distance(center, curPos);
 
-	if(dist > radius - lineWidth && dist < radius + lineWidth){
+	if(dist > radius - lineWidth/2 && dist < radius + lineWidth/2){
 		FragColor = vec4(v_Tex, 0, 1);
 	}
 	else{
@@ -52,7 +51,7 @@ void CircleSin()
 	vec2 center = vec2(0.5, 0.5);
 	vec2 curPos = v_Tex.xy;
 	float dist = distance(center, curPos);
-	float value = abs(sin(dist * 8 * C_PI - u_Time*3));
+	float value = abs(sin( 4 * dist * 2 * C_PI - u_Time*3));
 
 	FragColor = vec4(pow(value, lineWidth));
 }
@@ -79,16 +78,16 @@ void RainDrop()
 			vec2 center = u_DropInfo[i].xy;;
 			vec2 curPos = v_Tex.xy;
 
-			float range = t / 8;
+			float range = t / 16;
 			float dist = distance(center, curPos);
-			float fade = 30 * clamp(range - dist, 0, 1);
+			float fade = 20 * clamp(range - dist, 0, 1);
 
 			float value = pow(abs(sin(dist * 4 * C_PI * 10 - t*10)), lineWidth);	// (선두께(파장sin()))
 
 			accum += value * fade * oneMinus;
 		}
 	}
-	FragColor = vec4(accum * 0.4);
+	FragColor = vec4(accum);
 }
 
 void Frac()
@@ -188,12 +187,12 @@ void Flag()
 {
     float amp = 0.2;
     float speed = 2 ;
-    float freqBoost = 1 / (v_Tex.x + 0.3);
+    float freqBoost = 1 / (v_Tex.x + 0.3);  // 1 - v_Tex.x;
     float sinInput = v_Tex.x * 2 * C_PI - u_Time * speed;
 	float sinVal = v_Tex.x * amp * freqBoost * sin(sinInput) + 0.5;
-    float fWith = 0.5;
+    float fWith = 0;
     float width = 0.5 * mix(1, fWith, v_Tex.x);
-    float color = 0;
+    float color;
 
 
     if(v_Tex.y < sinVal + width/2 && v_Tex.y > sinVal - width/2)
@@ -315,7 +314,7 @@ void Num()
     float offsetx = 0;
     float offsety = 0;
 
-   vec2 newTex = vec2(tx + offsetx, ty + offsety);
+    vec2 newTex = vec2(tx + offsetx, ty + offsety);
     FragColor = texture(u_CurrNumTex, newTex);
 }
 
@@ -329,10 +328,73 @@ void Nums()
     float offsety = floor(index/5.0)/2.0;
 
    vec2 newTex = vec2(tx + offsetx, ty + offsety);
+   FragColor = texture(u_NumsTex, newTex);
+}
+
+// 중간시험
+void FS_Q1()
+{
+    float tx = fract(v_Tex.x * 3);
+    float ty = v_Tex.y/3;
+
+    float offsetx = 0;
+    //float offsety = floor(v_Tex.x * 3)/3;
+    float offsety = abs(floor(v_Tex.x * 3)/3 - 2);
+
+    vec2 newTex = vec2(tx + offsetx, ty + offsety);
+    FragColor = texture(u_RGBTex, newTex);
+}
+
+void FS_Q2()
+{
+    float tx = v_Tex.x;
+    float ty = fract(v_Tex.y * 3)/3;
+
+    float offsetx = 0;
+    float offsety = fract((floor(v_Tex.y*3) + 1)/3);
+
+    vec2 newTex = vec2(tx + offsetx, ty + offsety);
+    FragColor = texture(u_RGBTex, newTex);
+}
+
+void FS_Q3()
+{
+    float tx = v_Tex.x / 5.0;  
+    float ty = v_Tex.y / 2.0;
+
+    float offsetx = 2.0 / 5.0;
+    float offsety = 1.0 / 2.0;
+
+    vec2 newTex = vec2(tx + offsetx, ty + offsety);
+    FragColor = texture(u_NumsTex, newTex);
+}
+
+void FS_Q4()
+{
+    float tx = v_Tex.x / 5.0 * 2.0;  
+    float ty = v_Tex.y / 2.0;
+
+    float offsetx = 2.0 / 5.0;
+    float offsety = 1.0 / 2.0;
+
+    vec2 newTex = vec2(tx + offsetx, ty + offsety);
+    FragColor = texture(u_NumsTex, newTex);
+}
+
+void FS_Q5()
+{
+    float index = float(4);
+    float tx = v_Tex.x / 5.0;  
+    float ty = v_Tex.y / 2.0;
+
+    float offsetx = fract(index / 5.0);
+    float offsety = floor(index / 5.0) /2.0;
+
+    vec2 newTex = vec2(tx + offsetx, ty + offsety);
     FragColor = texture(u_NumsTex, newTex);
 }
 
 void main()
 {
-    Nums();
+    FS_Q5();
 }
